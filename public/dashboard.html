@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard – AgriSmart</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/dashboard.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <div class="app-layout">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <a href="/dashboard.html" class="logo">
+          <i class="fa-solid fa-seedling"></i>
+          Agri<span>Smart</span>
+        </a>
+      </div>
+
+      <ul class="sidebar-menu">
+        <li class="menu-category">Main</li>
+        <li><a href="/dashboard.html" class="active"><i class="fa-solid fa-gauge-high"></i> Dashboard</a></li>
+        
+        <li class="menu-category">Farm Operations</li>
+        <li><a href="/farms.html"><i class="fa-solid fa-map-location-dot"></i> Farm Management</a></li>
+        <li><a href="/crops.html"><i class="fa-solid fa-wheat-awn"></i> Crop Tracking</a></li>
+        <li><a href="/irrigation.html"><i class="fa-solid fa-faucet-drip"></i> Irrigation Schedules</a></li>
+        <li><a href="/fertilizers.html"><i class="fa-solid fa-flask-vial"></i> Fertilizer Logs</a></li>
+        <li><a href="/tasks.html"><i class="fa-solid fa-list-check"></i> Farming Tasks</a></li>
+
+        <li class="menu-category">Finance & Analytics</li>
+        <li><a href="/expenses.html"><i class="fa-solid fa-indian-rupee-sign"></i> Expenses</a></li>
+        <li><a href="/reports.html"><i class="fa-solid fa-chart-pie"></i> Reports & Analytics</a></li>
+
+        <li class="menu-category">Account</li>
+        <li><a href="/profile.html"><i class="fa-solid fa-user-gear"></i> Profile & Settings</a></li>
+        <li><a href="javascript:void(0)" onclick="handleLogout()"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</a></li>
+      </ul>
+
+      <div class="sidebar-footer">
+        <div class="user-mini-card">
+          <div class="user-avatar current-user-initial">F</div>
+          <div class="user-details">
+            <h4 class="current-user-name">Loading...</h4>
+            <p class="current-user-location">Farmer</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Wrapper -->
+    <div class="main-wrapper">
+      <!-- Topbar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <h1 class="page-title">Farmer Dashboard</h1>
+        </div>
+        <div class="topbar-right">
+          <div class="date-pill">
+            <i class="fa-regular fa-calendar"></i>
+            <span id="current-date-display">Today</span>
+          </div>
+          <div class="weather-pill" id="topbar-weather">
+            <i class="fa-solid fa-cloud-sun"></i>
+            <span>28°C • Partly Cloudy</span>
+          </div>
+          <a href="/profile.html" class="btn btn-outline btn-sm">
+            <i class="fa-solid fa-user"></i> My Profile
+          </a>
+        </div>
+      </header>
+
+      <!-- Dashboard Body -->
+      <main class="content-body">
+        <!-- Welcome Hero Banner -->
+        <div style="background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%); color:#FFFFFF; border-radius:var(--radius-lg); padding:28px 32px; margin-bottom:28px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;">
+          <div>
+            <span style="background:rgba(34, 197, 94, 0.25); border:1px solid rgba(34, 197, 94, 0.5); color:var(--accent-light); font-size:0.8rem; font-weight:700; padding:4px 12px; border-radius:999px;">
+              <i class="fa-solid fa-leaf"></i> Agriculture Season: Kharif / Rabi 2026-27
+            </span>
+            <h2 style="font-size:1.8rem; font-weight:800; margin:10px 0 6px;">
+              Welcome back, <span class="current-user-name">Farmer</span>! 🌾
+            </h2>
+            <p style="color:rgba(255,255,255,0.85); font-size:0.95rem;">
+              Here is what is happening across your cultivated plots and irrigation cycles today.
+            </p>
+          </div>
+          <div style="display:flex; gap:12px; flex-wrap:wrap;">
+            <a href="/crops.html" class="btn btn-accent btn-sm">
+              <i class="fa-solid fa-plus"></i> New Crop
+            </a>
+            <a href="/irrigation.html" class="btn btn-outline-white btn-sm">
+              <i class="fa-solid fa-droplet"></i> Schedule Water
+            </a>
+            <a href="/expenses.html" class="btn btn-outline-white btn-sm">
+              <i class="fa-solid fa-receipt"></i> Log Expense
+            </a>
+          </div>
+        </div>
+
+        <!-- Four Summary Cards (Calculated directly from SQLite records) -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon green"><i class="fa-solid fa-map-location-dot"></i></div>
+            <div class="stat-info">
+              <p>Total Registered Farms</p>
+              <h3 id="stat-total-farms">0</h3>
+              <span id="stat-total-acres">0.0 Acres total</span>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon blue"><i class="fa-solid fa-wheat-awn"></i></div>
+            <div class="stat-info">
+              <p>Active Cultivated Crops</p>
+              <h3 id="stat-total-crops">0</h3>
+              <span>Active in rotation</span>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon amber"><i class="fa-solid fa-clock"></i></div>
+            <div class="stat-info">
+              <p>Pending Field Tasks</p>
+              <h3 id="stat-pending-tasks">0</h3>
+              <span id="stat-tasks-detail">0 completed</span>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon purple"><i class="fa-solid fa-indian-rupee-sign"></i></div>
+            <div class="stat-info">
+              <p>Current Month Expenses</p>
+              <h3 id="stat-monthly-expenses">₹0</h3>
+              <span id="stat-lifetime-expenses">Lifetime: ₹0</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Charts Grid (Chart.js) -->
+        <div class="chart-grid">
+          <div class="card">
+            <div class="card-header">
+              <h3><i class="fa-solid fa-chart-pie" style="color:var(--primary);"></i> Crop Acreage Distribution</h3>
+            </div>
+            <div class="card-body">
+              <div class="chart-container">
+                <canvas id="cropDistributionChart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3><i class="fa-solid fa-chart-column" style="color:var(--primary);"></i> Monthly Agricultural Expenses (INR)</h3>
+            </div>
+            <div class="card-body">
+              <div class="chart-container">
+                <canvas id="monthlyExpenseChart"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dashboard 2-Column Split: Irrigation & Pending Tasks -->
+        <div class="dashboard-grid">
+          <!-- Upcoming Irrigation Schedules -->
+          <div class="card">
+            <div class="card-header">
+              <h3><i class="fa-solid fa-faucet-drip" style="color:#0284C7;"></i> Upcoming Irrigation Schedules</h3>
+              <a href="/irrigation.html" class="btn btn-outline btn-sm">View All</a>
+            </div>
+            <div class="card-body" style="padding:0;">
+              <div class="table-responsive">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Date & Time</th>
+                      <th>Farm / Crop</th>
+                      <th>Quantity</th>
+                      <th>Method</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="upcoming-irrigation-tbody">
+                    <tr><td colspan="5" style="text-align:center; padding:20px; color:#94A3B8;">Loading schedules...</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Weather Advisory & Farming Tips -->
+          <div class="card">
+            <div class="card-header">
+              <h3><i class="fa-solid fa-cloud-sun-rain" style="color:#D97706;"></i> Weather & Agro Advisory</h3>
+            </div>
+            <div class="card-body">
+              <div style="background:#F0FDF4; border:1px solid #BBF7D0; border-radius:var(--radius-md); padding:16px; margin-bottom:16px;">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <div>
+                    <h4 style="font-size:1.4rem; font-weight:800; color:var(--primary);" id="weather-temp">28.5°C</h4>
+                    <p style="font-size:0.85rem; color:#166534;" id="weather-cond">Partly Cloudy</p>
+                  </div>
+                  <div style="text-align:right; font-size:0.82rem; color:#475569;">
+                    <p><i class="fa-solid fa-droplet text-blue-500"></i> Humidity: <span id="weather-humidity">62%</span></p>
+                    <p><i class="fa-solid fa-cloud-rain text-blue-500"></i> Rain: <span id="weather-rain">1.8 mm</span></p>
+                  </div>
+                </div>
+              </div>
+
+              <div id="agro-tips-list" style="display:flex; flex-direction:column; gap:10px;">
+                <!-- Filled dynamically -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pending Tasks Section -->
+        <div class="card">
+          <div class="card-header">
+            <h3><i class="fa-solid fa-list-check" style="color:var(--accent);"></i> Pending Farming Tasks</h3>
+            <a href="/tasks.html" class="btn btn-outline btn-sm">Manage All Tasks</a>
+          </div>
+          <div class="card-body" style="padding:0;">
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Task Title</th>
+                    <th>Farm / Crop</th>
+                    <th>Due Date</th>
+                    <th>Priority</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="pending-tasks-tbody">
+                  <tr><td colspan="6" style="text-align:center; padding:20px; color:#94A3B8;">Loading tasks...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>
+

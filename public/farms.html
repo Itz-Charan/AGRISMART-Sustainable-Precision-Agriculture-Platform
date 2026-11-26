@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Farm Management – AgriSmart</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/dashboard.css">
+</head>
+<body>
+
+  <div class="app-layout">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <a href="/dashboard.html" class="logo">
+          <i class="fa-solid fa-seedling"></i>
+          Agri<span>Smart</span>
+        </a>
+      </div>
+
+      <ul class="sidebar-menu">
+        <li class="menu-category">Main</li>
+        <li><a href="/dashboard.html"><i class="fa-solid fa-gauge-high"></i> Dashboard</a></li>
+        
+        <li class="menu-category">Farm Operations</li>
+        <li><a href="/farms.html" class="active"><i class="fa-solid fa-map-location-dot"></i> Farm Management</a></li>
+        <li><a href="/crops.html"><i class="fa-solid fa-wheat-awn"></i> Crop Tracking</a></li>
+        <li><a href="/irrigation.html"><i class="fa-solid fa-faucet-drip"></i> Irrigation Schedules</a></li>
+        <li><a href="/fertilizers.html"><i class="fa-solid fa-flask-vial"></i> Fertilizer Logs</a></li>
+        <li><a href="/tasks.html"><i class="fa-solid fa-list-check"></i> Farming Tasks</a></li>
+
+        <li class="menu-category">Finance & Analytics</li>
+        <li><a href="/expenses.html"><i class="fa-solid fa-indian-rupee-sign"></i> Expenses</a></li>
+        <li><a href="/reports.html"><i class="fa-solid fa-chart-pie"></i> Reports & Analytics</a></li>
+
+        <li class="menu-category">Account</li>
+        <li><a href="/profile.html"><i class="fa-solid fa-user-gear"></i> Profile & Settings</a></li>
+        <li><a href="javascript:void(0)" onclick="handleLogout()"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</a></li>
+      </ul>
+
+      <div class="sidebar-footer">
+        <div class="user-mini-card">
+          <div class="user-avatar current-user-initial">F</div>
+          <div class="user-details">
+            <h4 class="current-user-name">Farmer</h4>
+            <p class="current-user-location">Warangal, TS</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <h1 class="page-title">Farm Land Management</h1>
+        </div>
+        <div class="topbar-right">
+          <div class="date-pill">
+            <i class="fa-regular fa-calendar"></i>
+            <span id="current-date-display">Today</span>
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="openFarmModal()">
+            <i class="fa-solid fa-plus"></i> Add New Farm
+          </button>
+        </div>
+      </header>
+
+      <main class="content-body">
+        <!-- Action Header & Search -->
+        <div class="action-header">
+          <div class="search-filter-box">
+            <div class="search-input-wrap">
+              <i class="fa-solid fa-magnifying-glass"></i>
+              <input type="text" id="farm-search" class="form-control" placeholder="Search farms by name, soil or location..." oninput="handleFarmSearch()">
+            </div>
+          </div>
+          <div>
+            <span id="farm-count-badge" style="font-size:0.9rem; font-weight:600; color:var(--text-muted);">
+              Showing 0 farms
+            </span>
+          </div>
+        </div>
+
+        <!-- Farms Grid -->
+        <div class="farms-grid" id="farms-container">
+          <div style="grid-column: 1/-1; text-align:center; padding:60px 20px; color:#94A3B8;">
+            <i class="fa-solid fa-spinner fa-spin" style="font-size:2rem; margin-bottom:12px;"></i>
+            <p>Loading your farm records...</p>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Farm Modal (Add / Edit) -->
+  <div class="modal-overlay" id="farm-modal">
+    <div class="modal-container">
+      <div class="modal-header">
+        <h3 id="farm-modal-title"><i class="fa-solid fa-tractor text-green-700"></i> Add New Farm</h3>
+        <button class="modal-close" onclick="closeFarmModal()">&times;</button>
+      </div>
+      <form id="farm-form">
+        <div class="modal-body">
+          <input type="hidden" id="farm-id">
+
+          <div class="form-group">
+            <label for="farm_name">Farm Name *</label>
+            <input type="text" id="farm_name" class="form-control" placeholder="e.g. Green Valley Farm" required>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="location">Location / Village *</label>
+              <input type="text" id="location" class="form-control" placeholder="e.g. Kazipet, Warangal" required>
+            </div>
+            <div class="form-group">
+              <label for="area">Total Area (in Acres) *</label>
+              <input type="number" step="0.1" min="0.1" id="area" class="form-control" placeholder="e.g. 10.5" required>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="soil_type">Soil Type</label>
+              <select id="soil_type" class="form-control">
+                <option value="Black Soil">Black Soil (Regur)</option>
+                <option value="Clay Loam" selected>Clay Loam</option>
+                <option value="Red Soil">Red Sandy Soil</option>
+                <option value="Alluvial Soil">Alluvial Soil</option>
+                <option value="Laterite Soil">Laterite Soil</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="irrigation_type">Primary Irrigation Method</label>
+              <select id="irrigation_type" class="form-control">
+                <option value="Drip Irrigation" selected>Drip Irrigation</option>
+                <option value="Sprinkler System">Sprinkler System</option>
+                <option value="Canal / Flood Irrigation">Canal / Flood Irrigation</option>
+                <option value="Tube Well / Borewell">Tube Well / Borewell</option>
+                <option value="Rainfed">Rainfed / Monsoon</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="description">Farm Description / Notes</label>
+            <textarea id="description" class="form-control" rows="3" placeholder="Additional details regarding boundary, electricity, or crop plans..."></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeFarmModal()">Cancel</button>
+          <button type="submit" id="farm-submit-btn" class="btn btn-primary">
+            <i class="fa-solid fa-check"></i> Save Farm
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/farms.js"></script>
+</body>
+</html>
+

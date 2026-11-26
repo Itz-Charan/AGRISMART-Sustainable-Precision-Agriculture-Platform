@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Farmer Profile & Settings – AgriSmart</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/dashboard.css">
+</head>
+<body>
+
+  <div class="app-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <a href="/dashboard.html" class="logo">
+          <i class="fa-solid fa-seedling"></i>
+          Agri<span>Smart</span>
+        </a>
+      </div>
+
+      <ul class="sidebar-menu">
+        <li class="menu-category">Main</li>
+        <li><a href="/dashboard.html"><i class="fa-solid fa-gauge-high"></i> Dashboard</a></li>
+        
+        <li class="menu-category">Farm Operations</li>
+        <li><a href="/farms.html"><i class="fa-solid fa-map-location-dot"></i> Farm Management</a></li>
+        <li><a href="/crops.html"><i class="fa-solid fa-wheat-awn"></i> Crop Tracking</a></li>
+        <li><a href="/irrigation.html"><i class="fa-solid fa-faucet-drip"></i> Irrigation Schedules</a></li>
+        <li><a href="/fertilizers.html"><i class="fa-solid fa-flask-vial"></i> Fertilizer Logs</a></li>
+        <li><a href="/tasks.html"><i class="fa-solid fa-list-check"></i> Farming Tasks</a></li>
+
+        <li class="menu-category">Finance & Analytics</li>
+        <li><a href="/expenses.html"><i class="fa-solid fa-indian-rupee-sign"></i> Expenses</a></li>
+        <li><a href="/reports.html"><i class="fa-solid fa-chart-pie"></i> Reports & Analytics</a></li>
+
+        <li class="menu-category">Account</li>
+        <li><a href="/profile.html" class="active"><i class="fa-solid fa-user-gear"></i> Profile & Settings</a></li>
+        <li><a href="javascript:void(0)" onclick="handleLogout()"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</a></li>
+      </ul>
+
+      <div class="sidebar-footer">
+        <div class="user-mini-card">
+          <div class="user-avatar current-user-initial">F</div>
+          <div class="user-details">
+            <h4 class="current-user-name">Farmer</h4>
+            <p class="current-user-location">Warangal, TS</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <h1 class="page-title">Farmer Profile & Account Settings</h1>
+        </div>
+        <div class="topbar-right">
+          <button class="btn btn-outline btn-sm" onclick="handleLogout()">
+            <i class="fa-solid fa-arrow-right-from-bracket"></i> Logout
+          </button>
+        </div>
+      </header>
+
+      <main class="content-body">
+        <div class="dashboard-grid">
+          <!-- Left Column: Personal Information -->
+          <div>
+            <!-- Farmer Profile Card -->
+            <div class="card" style="margin-bottom:24px;">
+              <div class="card-header">
+                <h3><i class="fa-solid fa-user-pen text-green-700"></i> Personal & Farm Details</h3>
+              </div>
+              <div class="card-body">
+                <form id="profile-form">
+                  <div class="form-group">
+                    <label for="prof_name">Full Name *</label>
+                    <input type="text" id="prof_name" class="form-control" required>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="prof_email">Registered Email (Read Only)</label>
+                    <input type="email" id="prof_email" class="form-control" disabled style="background-color:#F1F5F9; cursor:not-allowed;">
+                  </div>
+
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label for="prof_phone">Phone Number</label>
+                      <input type="tel" id="prof_phone" class="form-control" placeholder="+91 98765 00000">
+                    </div>
+                    <div class="form-group">
+                      <label for="prof_location">Primary Farm Location</label>
+                      <input type="text" id="prof_location" class="form-control" placeholder="e.g. Warangal, Telangana">
+                    </div>
+                  </div>
+
+                  <button type="submit" id="prof-submit-btn" class="btn btn-primary" style="margin-top:10px;">
+                    <i class="fa-solid fa-floppy-disk"></i> Update Profile Details
+                  </button>
+                </form>
+              </div>
+            </div>
+
+            <!-- Password Security -->
+            <div class="card">
+              <div class="card-header">
+                <h3><i class="fa-solid fa-lock text-green-700"></i> Change Account Password</h3>
+              </div>
+              <div class="card-body">
+                <form id="password-form">
+                  <div class="form-group">
+                    <label for="curr_password">Current Password *</label>
+                    <input type="password" id="curr_password" class="form-control" placeholder="••••••••" required>
+                  </div>
+
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label for="new_password">New Password (min 6 chars) *</label>
+                      <input type="password" id="new_password" class="form-control" placeholder="••••••••" required>
+                    </div>
+                    <div class="form-group">
+                      <label for="conf_password">Confirm New Password *</label>
+                      <input type="password" id="conf_password" class="form-control" placeholder="••••••••" required>
+                    </div>
+                  </div>
+
+                  <button type="submit" id="pwd-submit-btn" class="btn btn-primary" style="margin-top:10px;">
+                    <i class="fa-solid fa-key"></i> Change Password
+                  </button>
+                </form>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Profile Overview & Meta -->
+          <div>
+            <div class="card" style="text-align:center; padding:32px 20px;">
+              <div style="width:80px; height:80px; background:var(--primary); color:#FFFFFF; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:2rem; font-weight:800; margin:0 auto 16px;" class="current-user-initial">
+                F
+              </div>
+              <h3 style="font-size:1.3rem; margin-bottom:4px;" class="current-user-name">Farmer Name</h3>
+              <p style="color:var(--text-muted); font-size:0.85rem; margin-bottom:20px;" class="current-user-location">Warangal, Telangana</p>
+
+              <div style="border-top:1px solid var(--border); border-bottom:1px solid var(--border); padding:16px 0; margin-bottom:20px; display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+                <div>
+                  <h4 style="font-size:1.3rem; font-weight:800; color:var(--primary);" id="meta-total-farms">0</h4>
+                  <p style="font-size:0.75rem; color:var(--text-muted); text-transform:uppercase;">Farms</p>
+                </div>
+                <div>
+                  <h4 style="font-size:1.3rem; font-weight:800; color:var(--primary);" id="meta-total-crops">0</h4>
+                  <p style="font-size:0.75rem; color:var(--text-muted); text-transform:uppercase;">Crops</p>
+                </div>
+              </div>
+
+              <div style="text-align:left; font-size:0.85rem; color:#64748B; display:flex; flex-direction:column; gap:10px;">
+                <div><i class="fa-solid fa-calendar text-green-600"></i> Member Since: <strong id="meta-member-since">2026</strong></div>
+                <div><i class="fa-solid fa-shield-halved text-green-600"></i> Role: <strong>Owner / Farm Operator</strong></div>
+                <div><i class="fa-solid fa-database text-green-600"></i> Database: <strong>SQLite (Isolated Tenant)</strong></div>
+              </div>
+
+              <button class="btn btn-danger btn-sm" style="width:100%; margin-top:24px;" onclick="handleLogout()">
+                <i class="fa-solid fa-arrow-right-from-bracket"></i> Logout of AgriSmart
+              </button>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/profile.js"></script>
+</body>
+</html>
+

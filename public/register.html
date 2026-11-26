@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register Farmer Account – AgriSmart</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <div class="auth-wrapper">
+    <div class="auth-card wide">
+      <div class="auth-header">
+        <a href="/index.html" class="logo">
+          <i class="fa-solid fa-seedling"></i>
+          Agri<span>Smart</span>
+        </a>
+        <h2>Join AgriSmart Network</h2>
+        <p>Register your farm and start optimizing crops and irrigation today</p>
+      </div>
+
+      <div id="auth-alert" class="alert alert-danger" style="display:none;"></div>
+
+      <form id="register-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="full_name"><i class="fa-solid fa-user"></i> Full Name *</label>
+            <input type="text" id="full_name" class="form-control" placeholder="e.g. Ramesh Reddy" required>
+          </div>
+
+          <div class="form-group">
+            <label for="email"><i class="fa-solid fa-envelope"></i> Email Address *</label>
+            <input type="email" id="email" class="form-control" placeholder="ramesh@example.com" required>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="phone"><i class="fa-solid fa-phone"></i> Phone Number</label>
+            <input type="tel" id="phone" class="form-control" placeholder="+91 98765 00000">
+          </div>
+
+          <div class="form-group">
+            <label for="farm_location"><i class="fa-solid fa-location-dot"></i> Farm Location</label>
+            <input type="text" id="farm_location" class="form-control" placeholder="e.g. Warangal, Telangana">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="password"><i class="fa-solid fa-lock"></i> Password (min 6 chars) *</label>
+            <input type="password" id="password" class="form-control" placeholder="••••••••" required>
+          </div>
+
+          <div class="form-group">
+            <label for="confirm_password"><i class="fa-solid fa-shield"></i> Confirm Password *</label>
+            <input type="password" id="confirm_password" class="form-control" placeholder="••••••••" required>
+          </div>
+        </div>
+
+        <button type="submit" id="register-submit-btn" class="btn btn-primary" style="width:100%; margin-top:10px;">
+          <i class="fa-solid fa-user-plus"></i> Create Account
+        </button>
+      </form>
+
+      <div class="form-footer">
+        Already registered with AgriSmart? <a href="/login.html">Sign in here</a><br>
+        <a href="/index.html" style="font-size:0.85rem; color:#64748B; margin-top:10px; display:inline-block;">
+          <i class="fa-solid fa-arrow-left"></i> Back to Homepage
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+</body>
+</html>
+

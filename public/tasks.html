@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task Management – AgriSmart</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/dashboard.css">
+</head>
+<body>
+
+  <div class="app-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <a href="/dashboard.html" class="logo">
+          <i class="fa-solid fa-seedling"></i>
+          Agri<span>Smart</span>
+        </a>
+      </div>
+
+      <ul class="sidebar-menu">
+        <li class="menu-category">Main</li>
+        <li><a href="/dashboard.html"><i class="fa-solid fa-gauge-high"></i> Dashboard</a></li>
+        
+        <li class="menu-category">Farm Operations</li>
+        <li><a href="/farms.html"><i class="fa-solid fa-map-location-dot"></i> Farm Management</a></li>
+        <li><a href="/crops.html"><i class="fa-solid fa-wheat-awn"></i> Crop Tracking</a></li>
+        <li><a href="/irrigation.html"><i class="fa-solid fa-faucet-drip"></i> Irrigation Schedules</a></li>
+        <li><a href="/fertilizers.html"><i class="fa-solid fa-flask-vial"></i> Fertilizer Logs</a></li>
+        <li><a href="/tasks.html" class="active"><i class="fa-solid fa-list-check"></i> Farming Tasks</a></li>
+
+        <li class="menu-category">Finance & Analytics</li>
+        <li><a href="/expenses.html"><i class="fa-solid fa-indian-rupee-sign"></i> Expenses</a></li>
+        <li><a href="/reports.html"><i class="fa-solid fa-chart-pie"></i> Reports & Analytics</a></li>
+
+        <li class="menu-category">Account</li>
+        <li><a href="/profile.html"><i class="fa-solid fa-user-gear"></i> Profile & Settings</a></li>
+        <li><a href="javascript:void(0)" onclick="handleLogout()"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</a></li>
+      </ul>
+
+      <div class="sidebar-footer">
+        <div class="user-mini-card">
+          <div class="user-avatar current-user-initial">F</div>
+          <div class="user-details">
+            <h4 class="current-user-name">Farmer</h4>
+            <p class="current-user-location">Warangal, TS</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <h1 class="page-title">Daily Farming Tasks & Activities</h1>
+        </div>
+        <div class="topbar-right">
+          <button class="btn btn-primary btn-sm" onclick="openTaskModal()">
+            <i class="fa-solid fa-plus"></i> New Task
+          </button>
+        </div>
+      </header>
+
+      <main class="content-body">
+        <!-- Filter Tabs -->
+        <div class="card" style="padding:16px 20px; margin-bottom:20px;">
+          <div style="display:flex; gap:16px; align-items:center; flex-wrap:wrap;">
+            <div style="min-width:200px;">
+              <select id="task-status-filter" class="form-control" onchange="loadTasks()">
+                <option value="">All Tasks</option>
+                <option value="Pending" selected>Pending Tasks</option>
+                <option value="In Progress">In Progress</option>
+                <option value="Completed">Completed</option>
+              </select>
+            </div>
+            <div style="min-width:180px;">
+              <select id="task-priority-filter" class="form-control" onchange="loadTasks()">
+                <option value="">All Priorities</option>
+                <option value="High">High Priority</option>
+                <option value="Medium">Medium Priority</option>
+                <option value="Low">Low Priority</option>
+              </select>
+            </div>
+            <div style="margin-left:auto;">
+              <span id="task-count-badge" style="font-size:0.85rem; font-weight:600; color:var(--text-muted);">
+                0 tasks
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tasks Data Table -->
+        <div class="card">
+          <div class="card-header">
+            <h3><i class="fa-solid fa-list-check text-green-700"></i> Field Operation Checklist</h3>
+          </div>
+          <div class="card-body" style="padding:0;">
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Task Description</th>
+                    <th>Associated Plot & Crop</th>
+                    <th>Due Date</th>
+                    <th>Priority</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="tasks-tbody">
+                  <tr><td colspan="6" style="text-align:center; padding:30px; color:#94A3B8;">Loading tasks...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Task Modal -->
+  <div class="modal-overlay" id="task-modal">
+    <div class="modal-container">
+      <div class="modal-header">
+        <h3 id="task-modal-title"><i class="fa-solid fa-clipboard-check text-green-700"></i> Create Farming Task</h3>
+        <button class="modal-close" onclick="closeTaskModal()">&times;</button>
+      </div>
+      <form id="task-form">
+        <div class="modal-body">
+          <input type="hidden" id="task-id">
+
+          <div class="form-group">
+            <label for="task_title">Task Title *</label>
+            <input type="text" id="task_title" class="form-control" placeholder="e.g. Water the rice field, Apply fertilizers, Remove weeds" required list="task-suggestions">
+            <datalist id="task-suggestions">
+              <option value="Water the rice field">
+              <option value="Apply fertilizers">
+              <option value="Remove weeds">
+              <option value="Inspect crop health">
+              <option value="Prepare soil for sowing">
+              <option value="Harvest crops">
+              <option value="Pest spray application">
+              <option value="Clean drip irrigation filters">
+            </datalist>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="task_farm_id">Target Farm</label>
+              <select id="task_farm_id" class="form-control" onchange="populateTaskCrops(this.value)">
+                <option value="">General (All Farms)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="task_crop_id">Target Crop</label>
+              <select id="task_crop_id" class="form-control">
+                <option value="">General (All Crops)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="task_due_date">Due Date *</label>
+              <input type="date" id="task_due_date" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label for="task_priority">Priority</label>
+              <select id="task_priority" class="form-control">
+                <option value="Low">Low</option>
+                <option value="Medium" selected>Medium</option>
+                <option value="High">High</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="task_status">Status</label>
+            <select id="task_status" class="form-control">
+              <option value="Pending" selected>Pending</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Completed">Completed</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="task_desc">Description / Instructions</label>
+            <textarea id="task_desc" class="form-control" rows="3" placeholder="Specific notes, labour needed, or equipment checklist..."></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeTaskModal()">Cancel</button>
+          <button type="submit" id="task-submit-btn" class="btn btn-primary">
+            <i class="fa-solid fa-check"></i> Save Task
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/tasks.js"></script>
+</body>
+</html>
+

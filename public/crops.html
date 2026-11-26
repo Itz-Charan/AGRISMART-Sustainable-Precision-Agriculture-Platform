@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crop Management – AgriSmart</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/dashboard.css">
+</head>
+<body>
+
+  <div class="app-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <a href="/dashboard.html" class="logo">
+          <i class="fa-solid fa-seedling"></i>
+          Agri<span>Smart</span>
+        </a>
+      </div>
+
+      <ul class="sidebar-menu">
+        <li class="menu-category">Main</li>
+        <li><a href="/dashboard.html"><i class="fa-solid fa-gauge-high"></i> Dashboard</a></li>
+        
+        <li class="menu-category">Farm Operations</li>
+        <li><a href="/farms.html"><i class="fa-solid fa-map-location-dot"></i> Farm Management</a></li>
+        <li><a href="/crops.html" class="active"><i class="fa-solid fa-wheat-awn"></i> Crop Tracking</a></li>
+        <li><a href="/irrigation.html"><i class="fa-solid fa-faucet-drip"></i> Irrigation Schedules</a></li>
+        <li><a href="/fertilizers.html"><i class="fa-solid fa-flask-vial"></i> Fertilizer Logs</a></li>
+        <li><a href="/tasks.html"><i class="fa-solid fa-list-check"></i> Farming Tasks</a></li>
+
+        <li class="menu-category">Finance & Analytics</li>
+        <li><a href="/expenses.html"><i class="fa-solid fa-indian-rupee-sign"></i> Expenses</a></li>
+        <li><a href="/reports.html"><i class="fa-solid fa-chart-pie"></i> Reports & Analytics</a></li>
+
+        <li class="menu-category">Account</li>
+        <li><a href="/profile.html"><i class="fa-solid fa-user-gear"></i> Profile & Settings</a></li>
+        <li><a href="javascript:void(0)" onclick="handleLogout()"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</a></li>
+      </ul>
+
+      <div class="sidebar-footer">
+        <div class="user-mini-card">
+          <div class="user-avatar current-user-initial">F</div>
+          <div class="user-details">
+            <h4 class="current-user-name">Farmer</h4>
+            <p class="current-user-location">Warangal, TS</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <h1 class="page-title">Crop Tracking & Lifecycle</h1>
+        </div>
+        <div class="topbar-right">
+          <button class="btn btn-primary btn-sm" onclick="openCropModal()">
+            <i class="fa-solid fa-plus"></i> Record New Crop
+          </button>
+        </div>
+      </header>
+
+      <main class="content-body">
+        <!-- Filter Controls -->
+        <div class="card" style="padding:16px 20px; margin-bottom:20px;">
+          <div style="display:flex; gap:14px; flex-wrap:wrap; align-items:center;">
+            <div class="search-input-wrap" style="flex:1; min-width:220px;">
+              <i class="fa-solid fa-magnifying-glass"></i>
+              <input type="text" id="crop-search" class="form-control" placeholder="Search crops..." oninput="handleCropFilter()">
+            </div>
+
+            <div style="min-width:180px;">
+              <select id="filter-farm" class="form-control" onchange="handleCropFilter()">
+                <option value="">All Farms</option>
+              </select>
+            </div>
+
+            <div style="min-width:150px;">
+              <select id="filter-season" class="form-control" onchange="handleCropFilter()">
+                <option value="">All Seasons</option>
+                <option value="Kharif">Kharif (Monsoon)</option>
+                <option value="Rabi">Rabi (Winter)</option>
+                <option value="Zaid">Zaid (Summer)</option>
+              </select>
+            </div>
+
+            <div style="min-width:160px;">
+              <select id="filter-status" class="form-control" onchange="handleCropFilter()">
+                <option value="">All Statuses</option>
+                <option value="Growing">Growing</option>
+                <option value="Ready for Harvest">Ready for Harvest</option>
+                <option value="Harvested">Harvested</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Crops Data Table -->
+        <div class="card">
+          <div class="card-header">
+            <h3><i class="fa-solid fa-wheat-awn text-green-700"></i> Registered Crops</h3>
+            <span id="crop-count-label" style="font-size:0.85rem; color:var(--text-muted); font-weight:600;">0 crops</span>
+          </div>
+          <div class="card-body" style="padding:0;">
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Crop Name & Type</th>
+                    <th>Farm Plot</th>
+                    <th>Season</th>
+                    <th>Acreage</th>
+                    <th>Sowing / Harvest Date</th>
+                    <th>Growth Stage</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="crops-tbody">
+                  <tr><td colspan="8" style="text-align:center; padding:30px; color:#94A3B8;">Loading crops...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Crop Modal (Add / Edit) -->
+  <div class="modal-overlay" id="crop-modal">
+    <div class="modal-container large">
+      <div class="modal-header">
+        <h3 id="crop-modal-title"><i class="fa-solid fa-wheat-awn text-green-700"></i> Record New Crop</h3>
+        <button class="modal-close" onclick="closeCropModal()">&times;</button>
+      </div>
+      <form id="crop-form">
+        <div class="modal-body">
+          <input type="hidden" id="crop-id">
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="crop_farm_id">Farm Plot *</label>
+              <select id="crop_farm_id" class="form-control" required>
+                <option value="">Select Farm Plot</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="crop_name">Crop Name *</label>
+              <input type="text" id="crop_name" class="form-control" placeholder="e.g. Rice (Paddy), Cotton, Maize" required list="crop-suggestions">
+              <datalist id="crop-suggestions">
+                <option value="Rice (Paddy)">
+                <option value="Cotton">
+                <option value="Maize">
+                <option value="Chilli">
+                <option value="Turmeric">
+                <option value="Groundnut">
+                <option value="Soybean">
+                <option value="Wheat">
+              </datalist>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="crop_type">Crop Category</label>
+              <select id="crop_type" class="form-control">
+                <option value="Food Grain" selected>Food Grain (Cereals)</option>
+                <option value="Cash Crop">Commercial / Cash Crop</option>
+                <option value="Horticulture">Horticulture & Vegetables</option>
+                <option value="Oilseed">Oilseed</option>
+                <option value="Pulses / Legumes">Pulses / Legumes</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="season">Cropping Season *</label>
+              <select id="season" class="form-control" required>
+                <option value="Kharif" selected>Kharif (Monsoon: June – Nov)</option>
+                <option value="Rabi">Rabi (Winter: Nov – April)</option>
+                <option value="Zaid">Zaid (Summer: March – June)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="cultivated_area">Cultivated Area (in Acres) *</label>
+              <input type="number" step="0.1" min="0.1" id="cultivated_area" class="form-control" placeholder="e.g. 5.0" required>
+            </div>
+            <div class="form-group">
+              <label for="growth_stage">Current Growth Stage</label>
+              <select id="growth_stage" class="form-control">
+                <option value="Germination">Germination / Sowing</option>
+                <option value="Vegetative" selected>Vegetative</option>
+                <option value="Tillering">Tillering / Branching</option>
+                <option value="Flowering">Flowering & Pod Formation</option>
+                <option value="Maturity / Ripening">Maturity / Ripening</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="sowing_date">Sowing Date *</label>
+              <input type="date" id="sowing_date" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label for="harvest_date">Expected Harvest Date</label>
+              <input type="date" id="harvest_date" class="form-control">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="crop_status">Crop Status</label>
+            <select id="crop_status" class="form-control">
+              <option value="Growing" selected>Growing</option>
+              <option value="Ready for Harvest">Ready for Harvest</option>
+              <option value="Harvested">Harvested</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeCropModal()">Cancel</button>
+          <button type="submit" id="crop-submit-btn" class="btn btn-primary">
+            <i class="fa-solid fa-check"></i> Save Crop Details
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/crops.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,7 @@
+node_modules/
+.env
+database/*.db-journal
+AgriSmart_Project.zip
+.DS_Store
+Thumbs.db
+
